@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&A</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Cairo', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #e91e63;
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            animation: float 3s infinite;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid #ff9a9e;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e91e63;
+        }
+
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c2185b;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 50px;
+            font-size: 1.1rem;
+        }
+
+        .success-screen {
+            display: none;
+        }
+
+        .cake {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border: 2px solid #ff9a9e;
+            border-radius: 12px;
+            resize: vertical;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginContainer">
+        <div class="hearts">💖💗</div>
+        <h1>M&A</h1>
+        <p style="color: #e91e63; font-size: 1.3rem; margin-bottom: 25px;">كل سنة وأنتِ أجمل 🎂</p>
+        
+        <input type="password" id="passwordInput" placeholder="ادخل كلمة المرور">
+        <button onclick="checkPassword()">دخول</button>
+        
+        <div id="hintMessage" class="message"></div>
+    </div>
+
+    <!-- شاشة النجاح -->
+    <div class="container success-screen" id="successContainer">
+        <h1 style="font-size: 3rem;">🎉 تهانينا! 🎉</h1>
+        <div class="cake">🎂</div>
+        <h2 style="color: #e91e63;">كل سنة وأنتِ طيبة 🫥💖</h2>
+        <p style="font-size: 1.4rem; margin: 25px 0; color: #555;">
+            كل عام وأنتِ أحلى وأجمل قلب في الدنيا🫥🫥 ❤️
+        </p>
+        
+        <h3 style="margin: 30px 0 15px 0; color: #e91e63;">اترك رسالتك هنا:</h3>
+        <textarea id="userMessage" placeholder="اكتب رسالتك..."></textarea>
+        <button onclick="saveMessage()" style="margin-top: 15px;">إرسال الرسالة</button>
+        
+        <div id="savedMessages" style="margin-top: 30px; text-align: right;"></div>
+    </div>
+
+    <script>
+        let wrongAttempts = 0;
+        const correctPassword = "2004102";
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput");
+            const hint = document.getElementById("hintMessage");
+            const value = input.value.trim();
+
+            if (value === correctPassword) {
+                document.getElementById("loginContainer").style.display = "none";
+                document.getElementById("successContainer").style.display = "block";
+            } else {
+                wrongAttempts++;
+                
+                if (wrongAttempts === 1) {
+                    hint.innerHTML = `🙂 نسيتِ تاريخ ميلادي؟`;
+                    hint.style.color = "#ff9800";
+                } else if (wrongAttempts === 2) {
+                    hint.innerHTML = `المرور هتكون: <strong>2004102</strong>`;
+                    hint.style.color = "#e91e63";
+                } else {
+                    hint.innerHTML = `جرب تاني.. المرور 2004102`;
+                }
+                
+                input.value = "";
+            }
+        }
+
+        // السماح بالضغط على Enter
+        document.getElementById("passwordInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        function saveMessage() {
+            const textarea = document.getElementById("userMessage");
+            const messageText = textarea.value.trim();
+            
+            if (messageText === "") {
+                alert("اكتب رسالة حلوة قبل ما تبعتها 🥰");
+                return;
+            }
+
+            const messagesDiv = document.getElementById("savedMessages");
+            
+            const newMessage = document.createElement("div");
+            newMessage.style.cssText = `
+                background: #fff0f5; 
+                padding: 15px; 
+                border-radius: 12px; 
+                margin-bottom: 12px;
+                border-right: 4px solid #e91e63;
+            `;
+            newMessage.innerHTML = `
+                <p style="margin: 0;">${messageText}</p>
+                <small style="color: #888;">${new Date().toLocaleString('ar-EG')}</small>
+            `;
+            
+            messagesDiv.prepend(newMessage);
+            textarea.value = "";
+            
+            // رسالة تأكيد
+            const confirmation = document.createElement("p");
+            confirmation.textContent = "✅ تم حفظ رسالتك";
+            confirmation.style.color = "#4caf50";
+            confirmation.style.fontSize = "0.9rem";
+            messagesDiv.prepend(confirmation);
+            
+            setTimeout(() => confirmation.remove(), 3000);
+        }
+
+        // رسالة ترحيبية عند تحميل الصفحة
+        window.onload = function() {
+            console.log("%c❤️ M&A - كل سنة وأنتِ أحلى ❤️", "color: #e91e63; font-size: 16px;");
+        };
+    </script>
+</body>
+</html>
